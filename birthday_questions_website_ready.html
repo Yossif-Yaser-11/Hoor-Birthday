@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7dce6">
+<title>أسئلة من القلب ♡</title>
+<style>
+:root{--pink:#d85c88;--pink2:#fbe8ef;--ink:#593b49;--paper:#fffdfd}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(135deg,#fff7fa,#f9e5ed);font-family:Tahoma,Arial,sans-serif;color:var(--ink);line-height:1.8}
+.wrap{max-width:820px;margin:28px auto;padding:16px}
+.sheet{position:relative;background:var(--paper);border:3px solid #df7ca0;border-radius:28px;padding:clamp(20px,5vw,44px);box-shadow:0 12px 35px #9e52721c;overflow:hidden}
+.sheet:before{content:"";position:absolute;inset:9px;border:1px solid #f0b6cb;border-radius:20px;pointer-events:none}
+.heart{position:absolute;color:#e979a1;font-size:27px}.h1{top:12px;right:20px}.h2{top:12px;left:20px}.h3{bottom:12px;right:20px}.h4{bottom:12px;left:20px}
+header{text-align:center;position:relative;padding:12px 0 24px}
+h1{font-size:clamp(25px,5vw,38px);color:#a83262;margin:0 0 5px}
+.sub{color:#986a7d;margin:0}
+.namebox{margin:12px 0 24px}
+label{display:block;font-weight:700;margin:0 0 7px}
+input,textarea{font:inherit;color:#49333d;width:100%;border:1.5px solid #efbfd0;border-radius:12px;padding:12px 14px;background:#fffafb;outline:none}
+input:focus,textarea:focus{border-color:var(--pink);box-shadow:0 0 0 3px #e979a122}
+textarea{min-height:54px;resize:vertical}
+.section-title{background:var(--pink2);color:#a83262;border-radius:30px;text-align:center;padding:9px 16px;margin:25px 0 18px;font-weight:800;font-size:19px}
+.note{background:#fff5f8;border-right:4px solid #df7ca0;padding:12px 14px;border-radius:10px;font-size:14px;margin:12px 0 20px}
+.q{padding:12px 0;border-bottom:1px dashed #f0c8d6}
+.q:last-child{border:0}.hint{font-size:12px;color:#a27a89;font-weight:400}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:25px 0 8px}
+button{border:0;border-radius:14px;padding:13px 20px;font:700 16px Tahoma;cursor:pointer}
+.primary{background:#c94f7d;color:white;flex:1}.secondary{background:#fae6ee;color:#96395f}
+footer{text-align:center;color:#b34c77;font-weight:bold;padding:20px 0 5px}
+.small{text-align:center;font-size:12px;color:#987b88;margin-top:12px}
+@media(max-width:520px){.wrap{padding:9px;margin:10px auto}.sheet{padding:22px 18px}.actions button{width:100%}}
+</style>
+</head>
+<body>
+<div class="wrap"><main class="sheet">
+<span class="heart h1">♥</span><span class="heart h2">♥</span><span class="heart h3">♥</span><span class="heart h4">♥</span>
+<header><h1>أسئلة من القلب ♡</h1><p class="sub">جاوب/ي براحتك.. ومستني/ة إجاباتك بكل حب</p></header>
+<form id="answers">
+<div class="namebox"><label for="respondent">الاسم</label><input id="respondent" name="الاسم" placeholder="اكتب/ي اسمك هنا" required></div>
+<div class="note">ملاحظات: في أسئلة ممكن تكتب/ي كذا إجابة. وفي أسئلة مش لازم تجاوب/ي عليها بالظبط، ومكتوب جنبها (تقريباً).<br>الأسئلة الأولى عليها 30 درجة، والأسئلة الثانية بدون درجات.<br><b>القوانين:</b> مش عارف/ة حاجة سيبها، عادي جداً ❤️</div>
+<div class="section-title">الأسئلة الأولى — 30 درجة</div>
+<div id="first"></div>
+<div class="section-title">جاوب/ي من وجهة نظرك ♡</div>
+<div id="second"></div>
+<div class="actions"><button class="primary" type="submit">إرسال الإجابات على واتساب ♥</button><button class="secondary" type="reset">مسح الإجابات</button></div>
+</form>
+<footer>شكراً جداً ♥♥♥</footer>
+<p class="small">بالضغط على إرسال، هتفتح رسالة واتساب جاهزة فيها كل سؤال وإجابته.</p>
+</main></div>
+<script>
+// اكتب رقم واتساب صاحب الموقع بصيغة دولية بدون + أو مسافات، مثال مصر: 2010XXXXXXXX
+const WHATSAPP_NUMBER = "201007385078";
+
+const firstQuestions = [
+["تيمت/ي الكام سنة؟",""], 
+["أكتر كلمة بقولها في العموم؟",""],
+["فصل من فصول السنة بحبه؟",""],
+["بحب أخرج بليل أكتر ولا بالنهار؟",""],
+["أكتر أكلة بحبها؟",""],
+["مادة أنا بحبها؟",""],
+["أكتر خروجة بحبها؟",""],
+["أكتر تطبيق بفتحه؟",""],
+["إيه هي هواياتي؟",""],
+["شخصية مفضلة عندي من الروايات؟",""],
+["أكتر رواية بحبها؟",""],
+["رياضة بتمرنها / كنت بتمرنها؟",""],
+["بروح التمرين كام يوم في الأسبوع؟",""],
+["بقالي قد إيه محجبة (تقريباً)؟","تقريباً"],
+["طولي قد إيه (تقريباً)؟","تقريباً"],
+["مقاس جزمتي كام (تقريباً)؟","تقريباً"],
+["إيه هما اللغتين اللي بعرف أتكلمهم؟",""],
+["بلد نفسي أسافرها؟",""],
+["كلية أحلامي؟",""],
+["لو مدخلتش الكلية اللي نفسي فيها، تفتكر/ي إيه الكلية اللي ممكن أدخلها عادي وأحبها؟","إجابة مفتوحة"],
+["أكتر كرتون أنا بحبه؟","إجابة مفتوحة"],
+["أكتر أميرة بحبها؟","إجابة مفتوحة"],
+["لقب قرايبي / صحابي بينادوني بيه؟",""],
+["اسم دلع بحبه؟",""],
+["اسم دلع مش بحبه؟",""],
+["مغني / مغنية بحبها؟",""],
+["فيلم / مسلسل مفضل عندي؟",""],
+["عندي فوبيا من إيه؟",""]
+];
+const secondQuestions = [
+"لو أنا كنت أكلة هبقى إيه؟","لو أنا لون هبقى إيه؟","لو أنا حيوان هبقى إيه؟",
+"لو كنت فاكهة هبقى إيه؟","لو كنت فصل من فصول السنة هبقى إيه؟",
+"لو أنا كنت قوة خارقة هبقى إيه؟","لو أنا مشهورة هبقى مشهورة بسبب إيه؟",
+"أنا لو كنت مشروب هبقى إيه؟","أنا لو كنت فيلم أو مسلسل هبقى إيه؟",
+"أنا لو كنت أغنية هبقى إيه؟","أنا لو كنت مدينة هبقى إيه؟",
+"أنا لو كنت بلد هبقى إيه؟","أنا لو كنت هواية هبقى إيه؟",
+"أنا لو كنت شخصية في رواية هبقى إيه؟","أنا لو كنت جماد (أي حاجة في الدنيا) هبقى إيه؟",
+"أنا لو كنت مهنة هبقى إيه؟","أنا لو كنت كتاب هبقى عن إيه؟",
+"أنا لو كنت مادة دراسية هبقى إيه؟","أنا لو كنت رياضة هبقى إيه؟",
+"إيه أكتر حاجة في شكلي مميزة فيا؟","إيه أكتر صفة مميزة فيا؟",
+"إيه عيب فيا؟","تفتكر/ي إيه أول حاجة ممكن أنجح فيها في المستقبل؟",
+"تفتكر/ي لو قابلت نفسي بعد 10 سنين، أول حاجة هسأل عنها إيه؟",
+"ادعيلي دعوة من قلبك","نصيحة تحب/ي تنصحني بيها"
+];
+function addQuestion(container, question, index, hint=""){
+ const div=document.createElement("div");div.className="q";
+ const id=container.id+"-"+index;
+ div.innerHTML=`<label for="${id}">${index+1}. ${question} ${hint?`<span class="hint">(${hint})</span>`:""}</label><textarea id="${id}" data-question="${question}" placeholder="اكتب/ي إجابتك هنا..."></textarea>`;
+ container.appendChild(div);
+}
+firstQuestions.forEach((q,i)=>addQuestion(document.getElementById("first"),q[0],i,q[1]));
+secondQuestions.forEach((q,i)=>addQuestion(document.getElementById("second"),q,i));
+document.getElementById("answers").addEventListener("submit",e=>{
+ e.preventDefault();
+ const name=document.getElementById("respondent").value.trim();
+ if(!name){alert("اكتب/ي الاسم الأول ❤️");return;}
+ if(!/^\d{10,15}$/.test(WHATSAPP_NUMBER)){alert("رقم الواتساب غير صحيح.");return;}
+ let msg=`إجابات ${name} ❤️\n\n`;
+ const groups=[["الأسئلة الأولى — 30 درجة",document.getElementById("first")],["جاوب/ي من وجهة نظرك",document.getElementById("second")]];
+ groups.forEach(([title,el])=>{
+  msg+=`━━━━━━━━━━━━━━\n${title}\n━━━━━━━━━━━━━━\n`;
+  el.querySelectorAll("textarea").forEach((field,i)=>{
+   const answer=field.value.trim()||"لم تتم الإجابة";
+   msg+=`${i+1}) ${field.dataset.question}\nالإجابة: ${answer}\n\n`;
+  });
+ });
+ msg+="شكراً جداً ♥";
+ const url=`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+ window.open(url,"_blank");
+});
+</script>
+</body></html>
